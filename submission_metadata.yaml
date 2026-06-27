@@ -1,0 +1,85 @@
+# Redrob Hackathon — Submission Metadata
+# Team: QuanHack AI
+
+# ============================================================================
+# Team identity
+# ============================================================================
+team_name: "quanhack_ai"
+
+primary_contact:
+  name: "ASHWIN SIVASANKARAN KOLAPADATH"
+  email: "i20231223.ashwin.qh@gmail.com"
+  phone: "+91-6282686050"
+
+team_members:
+  - name: "ASHWIN SIVASANKARAN KOLAPADATH"
+    email: "i20231223.ashwin.qh@gmail.com"
+    role: "Software Engineer"
+
+  - name: "ARAVIND MV"
+    email: "aravind.appu2002@gmail.com"
+    role: "Software Engineer"
+  # Add more members as needed
+
+# ============================================================================
+# Code and reproducibility
+# ============================================================================
+github_repo: "https://github.com/ashwin-qh/redrob-ranker"
+
+sandbox_link: "https://hub.docker.com/r/ashwinsivak/redrob-ranker"
+# Pull & run:
+#   docker pull ashwinsivak/redrob-ranker && docker run --rm ashwinsivak/redrob-ranker
+
+reproduce_command: "python rank.py"
+# Uses data/ artifacts (pre-computed embeddings). Runs end-to-end in ~3s.
+
+# ============================================================================
+# Compute environment
+# ============================================================================
+compute:
+  platform: "MacBook Air M2"
+  cpu_cores: 10
+  ram_gb: 16
+  python_version: "3.9.6"
+  os: "macOS 14.5"
+  uses_gpu_for_inference: false
+  has_network_during_ranking: false
+  pre_computation_required: true
+  pre_computation_time_minutes: 2
+
+# ============================================================================
+# AI tools declaration
+# ============================================================================
+# Transparency only — declared use is NOT penalized.
+ai_tools_used:
+  - "Gemini(Google)"
+
+ai_usage_summary: |
+  Used Gemini for architecture design discussion, code review, decision
+  logging, and PPT drafting. No candidate data was fed to any LLM.
+  All ranking computations are pure NumPy — no AI inference during ranking.
+
+# ============================================================================
+# Approach summary
+# ============================================================================
+methodology_summary: |
+  Two-stage semantic ranking pipeline for 100K candidates vs Senior AI
+  Engineer JD. Offline: embedding precomputation with all-MiniLM-L6-v2
+  (384-dim, 22M params) after filtering 211 honeypots and 7,582
+  consulting-only profiles. Online (CPU-only, ~3s): final_score =
+  semantic_cosine × behavioral_multiplier + 0.05×experience_gaussian +
+  0.05×title_match + 0.02×product_company + 0.03×location. Behavioral
+  modifier averages open_to_work, response_rate, recency decay, notice
+  penalty, and GitHub activity. Reasoning is template-generated from
+  actual candidate profile facts — zero hallucination risk. Docker
+  sandbox: python:3.12-slim + numpy only.
+
+# ============================================================================
+# Declarations
+# ============================================================================
+declarations:
+  read_submission_spec: true
+  code_is_original_work: true
+  no_collusion: true
+  honeypot_check_done: true
+  reproduction_tested: true

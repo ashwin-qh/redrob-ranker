@@ -1,0 +1,20 @@
+# Keep local, not for submission
+AGENTS.md
+
+# macOS junk
+.DS_Store
+
+# Python
+venv/
+__pycache__/
+*.pyc
+
+# Local Keynote version (pptx is the submission format)
+QuAnHack_AI_Submission_Deck.key
+
+# Original template
+Copy of Idea Submission Template _ Redrob.pptx
+
+# Precompute checkpoint
+.precompute.done
+*.Submission_Deck.pptx

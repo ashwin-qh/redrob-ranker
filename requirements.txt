@@ -1,0 +1,10 @@
+# Core
+numpy>=1.24
+sentence-transformers>=3.0
+
+# Preprocessing / filtering
+# (stdlib only: json, gzip, zipfile, xml.etree, subprocess — no extra deps)
+
+# Ranking step (Stage 3) — uncomment when building the ranker
+# scikit-learn>=1.3
+# scipy>=1.10
